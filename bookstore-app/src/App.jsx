@@ -28,13 +28,6 @@ function App() {
   return (
     <div> 
       <h1>Bookstore1</h1>
-      <h2>Select a Genre</h2>
-
-      <button onClick={() => setSelectedGenre("fiction")}>Fiction</button>
-      <button onClick={() => setSelectedGenre("non-fiction")}>Non-Fiction</button>
-      <button onClick={() => setSelectedGenre("children")}>Children</button>
-
-      <p>Currently viewing: {selectedGenre}</p>
       <h2>Books</h2>
       {booksToDisplay.map((book, index) => (
         <div key={index}>
