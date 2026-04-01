@@ -34,17 +34,22 @@ function App() {
 
 
   return (
-    <div> 
+    <div>
       <GenreSelector
-      selectedGenre={selectedGenre}
-      setSelectedGenre={setSelectedGenre}
-    />
-    <BookList books={booksToDisplay} addToBasket= {addToBasket}/>
-    <h2>Basket</h2>
-    <p>Items in basket: {basket.length}</p>
+        selectedGenre={selectedGenre}
+        setSelectedGenre={setSelectedGenre}
+      />
+      <BookList books={booksToDisplay} addToBasket={addToBasket} />
+      <h2>Basket</h2>
+      <p>Items in basket: {basket.length}</p>
+      {basket.map((book, index) => (
+        <div key={index}>
+          <h3>{book.title}</h3>
+          <p>Author: {book.author}</p>
+          <p>Price: ${book.price.toFixed(2)}</p>
+        </div>
+      ))}
     </div>
-        
   );
 }
-
 export default App
