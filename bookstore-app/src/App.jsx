@@ -1,7 +1,4 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { useState } from "react";
 import './App.css'
 
 
@@ -25,10 +22,27 @@ const bookData = {
 
 
 function App() {
+  const [selectedGenre, setSelectedGenre] = useState("fiction");
+  const booksToDisplay = bookData[selectedGenre];
+
   return (
     <div> 
       <h1>Bookstore1</h1>
-      <p> Book data has been added</p>
+      <h2>Select a Genre</h2>
+
+      <button onClick={() => setSelectedGenre("fiction")}>Fiction</button>
+      <button onClick={() => setSelectedGenre("non-fiction")}>Non-Fiction</button>
+      <button onClick={() => setSelectedGenre("children")}>Children</button>
+
+      <p>Currently viewing: {selectedGenre}</p>
+      <h2>Books</h2>
+      {booksToDisplay.map((book, index) => (
+        <div key={index}>
+          <h3>{book.title}</h3>
+          <p>Author: {book.title}</p>
+          <p>Price: ${book.price.toFixed(2)}</p>
+        </div>
+      ))}
     </div>
   );
 }
