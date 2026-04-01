@@ -39,7 +39,7 @@ function App() {
       selectedGenre={selectedGenre}
       setSelectedGenre={setSelectedGenre}
     />
-    <BookList books={booksToDisplay} />
+    <BookList books={booksToDisplay} addToBasket= {addToBasket}/>
     <h2>Basket</h2>
     <p>Items in basket: {basket.length}</p>
     </div>
