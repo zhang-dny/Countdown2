@@ -1,4 +1,6 @@
 import { useState } from "react";
+import GenreSelector from "./components/GenreSelector";
+import BookList from "./components/BookList";
 import './App.css'
 
 
@@ -27,16 +29,13 @@ function App() {
 
   return (
     <div> 
-      <h1>Bookstore1</h1>
-      <h2>Books</h2>
-      {booksToDisplay.map((book, index) => (
-        <div key={index}>
-          <h3>{book.title}</h3>
-          <p>Author: {book.title}</p>
-          <p>Price: ${book.price.toFixed(2)}</p>
-        </div>
-      ))}
+      <GenreSelector
+      selectedGenre={selectedGenre}
+      setSelectedGenre={setSelectedGenre}
+    />
+    <BookList books={booksToDisplay} />
     </div>
+        
   );
 }
 
