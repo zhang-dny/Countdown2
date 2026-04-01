@@ -25,7 +25,13 @@ const bookData = {
 
 function App() {
   const [selectedGenre, setSelectedGenre] = useState("fiction");
+  const [basket, setBasket] = useState([]);
   const booksToDisplay = bookData[selectedGenre];
+  function addToBasket(book) {
+    setBasket([...basket, book]);
+  }
+
+
 
   return (
     <div> 
@@ -34,6 +40,8 @@ function App() {
       setSelectedGenre={setSelectedGenre}
     />
     <BookList books={booksToDisplay} />
+    <h2>Basket</h2>
+    <p>Items in basket: {basket.length}</p>
     </div>
         
   );
